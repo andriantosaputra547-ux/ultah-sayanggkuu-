@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Kamu, Semestaku 🤍</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:italic,wght@700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; background: #000; overflow: hidden; }
+        .font-romantic { font-family: 'Dancing Script', cursive; }
+        .font-elegant { font-family: 'Playfair Display', serif; }
+        
+        .swiper { width: 100%; height: 100vh; }
+        .swiper-slide {
+            display: flex; align-items: center; justify-content: center;
+            position: relative; overflow: hidden; color: white;
+        }
+
+        /* Efek Overlay Gradasi Mewah */
+        .overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.7));
+            z-index: 2;
+        }
+
+        .bg-img {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background-size: cover; background-position: center;
+            transition: transform 10s ease; z-index: 1;
+        }
+        
+        .swiper-slide-active .bg-img { transform: scale(1.2); }
+        .content { position: relative; z-index: 10; padding: 2rem; text-align: center; }
+
+        /* Floating Animation */
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        .float { animation: floating 4s ease-in-out infinite; }
+
+        .btn-music {
+            position: fixed; top: 25px; right: 25px; z-index: 100;
+            cursor: pointer; transition: all 0.3s;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="btn-music" onclick="toggleMusic()">
+        <div id="music-icon" class="bg-white/10 backdrop-blur-lg border border-white/20 p-4 rounded-full shadow-2xl">
+            🎵
+        </div>
+    </div>
+
+    <audio id="lagu" loop>
+        <source src="nadin.mp3" type="audio/mpeg">
+        <source src="https://files.catbox.moe/p8p90g.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="swiper mySwiper">
+        <div class="swiper-wrapper">
+            
+            <div class="swiper-slide">
+                <div class="bg-img" style="background-image: url('foto1.jpg');"></div>
+                <div class="overlay"></div>
+                <div class="content" data-aos="fade-up">
+                    <h2 class="font-elegant text-2xl tracking-[0.3em] uppercase mb-4 opacity-80">Teruntuk Jiwa Paling Indah</h2>
+                    <h1 class="font-romantic text-6xl md:text-8xl mb-6">Happy Birthday, Sayang 🤍</h1>
+                    <p class="text-sm tracking-widest opacity-60">27 MEI 2026 — Hari dimana dunia menjadi lebih terang.</p>
+                </div>
+            </div>
+
+            <div class="swiper-slide">
+                <div class="bg-img" style="background-image: url('foto2.jpg');"></div>
+                <div class="overlay"></div>
+                <div class="content max-w-lg">
+                    <h2 class="font-romantic text-4xl mb-8 text-pink-300 text-shadow">Dikala Aku Runtuh...</h2>
+                    <p class="text-lg leading-relaxed italic opacity-90">
+                        "Terima kasih sudah menjadi pelabuhan paling tenang saat duniaku sedang badai. Kamu nggak cuma ada saat aku tertawa, tapi kamu yang memelukku paling erat saat aku hancur."
+                    </p>
+                </div>
+            </div>
+
+            <div class="swiper-slide">
+                <div class="bg-img" style="background-image: url('foto3.jpg');"></div>
+                <div class="overlay"></div>
+                <div class="content max-w-lg">
+                    <h2 class="font-romantic text-4xl mb-8 text-pink-300">Kesabaranmu, Rumahku</h2>
+                    <p class="text-lg leading-relaxed opacity-90">
+                        "Terima kasih karena nggak pernah ada kata menyerah. Terima kasih sudah merayakan setiap kekuranganku seolah itu adalah bagian terindah dari diriku."
+                    </p>
+                </div>
+            </div>
+
+            <div class="swiper-slide">
+                <div class="bg-img" style="background-image: url('foto4.jpg');"></div>
+                <div class="overlay"></div>
+                <div class="content">
+                    <div class="float">
+                        <h2 class="font-elegant text-3xl mb-8">Semua Aku Dirayakan...</h2>
+                        <p class="text-lg mb-4">Karena bersamamu,</p>
+                        <p class="text-xl font-bold italic">Aku merasa cukup. Aku merasa berharga.</p>
+                        <p class="text-xl font-bold italic">Aku merasa dicintai sepenuhnya.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="swiper-slide">
+                <div class="bg-img" style="background-image: url('foto5.jpg');"></div>
+                <div class="overlay"></div>
+                <div class="content">
+                    <h2 class="font-romantic text-5xl mb-10">Make a Wish, Cantik ✨</h2>
+                    <div id="donat-area" class="text-[10rem] cursor-pointer drop-shadow-[0_0_25px_rgba(255,255,255,0.5)]" onclick="tiup()">
+                        🕯️🍩
+                    </div>
+                    <p id="instruksi" class="mt-6 text-sm tracking-widest opacity-70 italic uppercase">Klik donatnya untuk tiup lilin</p>
+                    <div class="mt-20 opacity-30 text-[10px] tracking-[0.5em] uppercase">Always & Forever — Yours</div>
+                </div>
+            </div>
+
+        </div>
+        <div class="swiper-pagination"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        // Inisialisasi Slider Vertikal yang Mulus
+        var swiper = new Swiper(".mySwiper", {
+            direction: "vertical",
+            speed: 1000,
+            mousewheel: true,
+            pagination: { el: ".swiper-pagination", clickable: true },
+        });
+
+        // Kontrol Musik
+        var audio = document.getElementById('lagu');
+        var icon = document.getElementById('music-icon');
+        
+        function toggleMusic() {
+            if (audio.paused) {
+                audio.play();
+                icon.innerHTML = "⏸️";
+                icon.classList.add('scale-110', 'bg-white/30');
+            } else {
+                audio.pause();
+                icon.innerHTML = "🎵";
+                icon.classList.remove('scale-110', 'bg-white/30');
+            }
+        }
+
+        // Interaksi Tiup Lilin
+        function tiup() {
+            const donat = document.getElementById('donat-area');
+            const instruksi = document.getElementById('instruksi');
+            donat.innerHTML = "✨🍩✨";
+            donat.style.transform = "scale(1.2)";
+            instruksi.innerHTML = "Tumbuhlah dengan bahagia, aku akan selalu ada di sisimu. ❤️";
+            instruksi.style.color = "#f9a8d4";
+        }
+    </script>
+</body>
+</html>
